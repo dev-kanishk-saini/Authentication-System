@@ -29,6 +29,7 @@ export default function SignupPage() {
            router.push("/login");
          } catch (error: any) {
             console.log("Error during signup:", error.message);
+            console.log("Error response data:", error.response?.data);
             toast.error(error.message || "Something went wrong while signing up");
          }finally{
             setLoading(false);
