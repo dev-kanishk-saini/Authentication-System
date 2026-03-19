@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server'
 // This function can be marked `async` if using `await` inside
 export function middleware(request: NextRequest) {
       const path = request.nextUrl.pathname;
-      const isPublicPath = ["/login","/signup"].includes(path);
+      const isPublicPath = ["/login","/signup","/verifyemail"].includes(path);
       const token = request.cookies.get("token")?.value || "";
 
       if(isPublicPath && token){
@@ -21,5 +21,5 @@ export function middleware(request: NextRequest) {
  
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: ['/', '/profile:path*',"/login","/signup"],
+  matcher: ['/', '/profile:path*',"/login","/signup","/verifyemail"],
 }

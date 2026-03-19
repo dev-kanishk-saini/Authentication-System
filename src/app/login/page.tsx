@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import  axios  from 'axios';
 import toast from 'react-hot-toast';
+import { sendEmail } from '@/helpers/mailer';
+import { Toaster } from 'react-hot-toast';
 
 export default function LoginPage() {
        const router = useRouter();
@@ -35,6 +37,26 @@ export default function LoginPage() {
             setLoading(false);
           }
        }
+       
+
+       const resetpass = async () => {
+  try {
+    if (!user.email) {
+      toast.error("Please enter your email");
+      return;
+    }
+
+    await axios.post("/api/users/forgot-password", {
+      email: user.email,
+    });
+
+    toast.success("If the email exists, a reset link has been sent.");
+
+  } catch (error: any) {
+    toast.error("Something went wrong");
+  }
+};
+
   return (
     <div className='flex flex-col items-center justify-center min-h-screen py-2'>
       <h1 className='text-2xl font-bold'>Login</h1>
@@ -61,7 +83,7 @@ export default function LoginPage() {
       onChange={(e) => setUser({ ...user, password: e.target.value })} 
       placeholder='Password' 
     />
-
+     
     <button 
    className="bg-blue-500 text-white px-4 py-2 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
     onClick={Login}
@@ -72,6 +94,10 @@ export default function LoginPage() {
     <Link href="/signup" className='text-blue-500 mt-4 hover:underline'>
         Don't have an account? Signup
     </Link>
+
+    <button className='text-purple-500 text-sm' onClick={resetpass}>
+      Reset password
+    </button>
     
     </div>
   );

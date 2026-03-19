@@ -38,7 +38,7 @@ export const sendEmail = async({email,emailType , userId}: any) => {
     to: email,
     subject: emailType === "VERIFY" ? "Verify Your Account" : "Reset Your Password",
     html: `<p>Click the link below to ${emailType === "VERIFY" ? "verify your account" : "reset your password"}:</p>
-           <a href="${process.env.DOMAIN}/${emailType === "VERIFY" ? "verify" : "reset-password"}?token=${hashedToken}">Click Here</a>`
+           <a href="${process.env.DOMAIN}/${emailType === "VERIFY" ? "verifyemail" : "reset-password"}?token=${hashedToken}">Click Here</a>`
   }
 
   const mailresponse = await transporter.sendMail(mailOptions);
